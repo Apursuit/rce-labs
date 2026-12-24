@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="rce-labs 本地部署教程，包含环境准备、Docker、Docker Compose 和离线虚拟机。">
+  <title>本地部署 · rce-labs</title>
+  <script src="./site.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="wordmark">rce-labs</span>
+      <nav aria-label="主导航">
+        <a href="./index.html" aria-current="page">部署</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./about.html">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换主题" hidden></button>
+        <a class="github-link" href="https://github.com/Apursuit/rce-labs" aria-label="GitHub 仓库" title="GitHub 仓库">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor">
+            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38c0-.27.01-1.13.01-2.2c0-.75-.25-1.23-.54-1.48c1.78-.2 3.65-.88 3.65-3.95c0-.88-.31-1.59-.82-2.15c.08-.2.36-1.02-.08-2.12c0 0-.67-.22-2.2.82c-.64-.18-1.32-.27-2-.27c-.68 0-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82c-.44 1.1-.16 1.92-.08 2.12c-.51.56-.82 1.28-.82 2.15c0 3.06 1.86 3.75 3.64 3.95c-.23.2-.44.55-.51 1.07c-.46.21-1.61.55-2.33-.66c-.15-.24-.6-.83-1.23-.82c-.67.01-.27.38.01.53c.34.19.73.9.82 1.13c.16.45.68 1.31 2.69.94c0 .67.01 1.3.01 1.49c0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deployment">
+    <h1>本地部署</h1>
+
+    <section aria-labelledby="preparation">
+      <h2 id="preparation">前置准备</h2>
+      <p>以下命令适用于 Linux 的 Bash 终端。已安装 Docker 可跳过安装步骤，换源和镜像加速均为可选项。</p>
+
+      <div class="command-list">
+        <div class="command-row">
+          <h3>软件包换源</h3>
+          <pre><code>bash &lt;(curl -sSL https://linuxmirrors.cn/main.sh)</code></pre>
+        </div>
+        <div class="command-row">
+          <h3>安装 Docker</h3>
+          <pre><code>bash &lt;(curl -sSL https://linuxmirrors.cn/docker.sh)</code></pre>
+        </div>
+        <div class="command-row">
+          <h3>Docker 镜像加速</h3>
+          <pre><code>bash &lt;(curl -sSL https://linuxmirrors.cn/docker.sh) --only-registry</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="preferred" aria-labelledby="docker">
+      <h2 id="docker">Docker <span class="recommendation">推荐</span></h2>
+      <pre><code>docker run -d -p 8080:80 --name rce-labs the0n3/rce-labs:latest</code></pre>
+      <p>启动后访问 <a class="local-address" href="http://localhost:8080">http://localhost:8080</a>。</p>
+    </section>
+
+    <section aria-labelledby="compose">
+      <h2 id="compose">Docker Compose</h2>
+      <pre><code>git clone https://github.com/Apursuit/rce-labs.git
+cd rce-labs/docker
+docker compose up -d</code></pre>
+      <p>启动后访问 <a class="local-address" href="http://localhost:8080">http://localhost:8080</a>。</p>
+      <p class="note">GitHub 访问受限时，可将 <code>git clone</code> 的地址替换为 <code>https://hk.gh-proxy.org/https://github.com/Apursuit/rce-labs.git</code>。</p>
+    </section>
+
+    <section aria-labelledby="offline-vm">
+      <h2 id="offline-vm">离线虚拟机</h2>
+      <p>从 <a href="https://github.com/Apursuit/rce-labs/releases">GitHub Releases</a> 下载 <code>rce-labs.ova</code>（约 99 MB），导入 VirtualBox 或 VMware 即可使用，无需安装 Docker。</p>
+      <p>开机后，在浏览器中访问屏幕上显示的 IP 地址。如果没有显示 IP，可尝试更换虚拟机的网卡模式。</p>
+    </section>
+  </main>
+</body>
+</html>

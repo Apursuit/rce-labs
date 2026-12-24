@@ -1,0 +1,320 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fdfcf9, #0d1117);
+  --ink: light-dark(#292630, #b5bec8);
+  --muted: light-dark(#625d68, #9198a1);
+  --accent: light-dark(#59477e, #4493f8);
+  --link-rule: light-dark(#a799bf, #4493f8);
+  --tint: light-dark(#efebf6, #13233a);
+  --surface: light-dark(#f2f0ed, #151b23);
+  --hover: light-dark(#e5deef, #212830);
+  --github: light-dark(#24292f, #c0c8d0);
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.75 "Aptos", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-color: var(--link-rule);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.header-inner,
+main {
+  width: min(45rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+}
+
+.wordmark,
+.header-inner nav a {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.wordmark {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.header-inner nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.87rem;
+}
+
+.header-inner nav a,
+.theme-toggle {
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+}
+
+.header-inner nav a:hover,
+.header-inner nav [aria-current="page"],
+.theme-toggle:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.header-inner nav .github-link {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  color: var(--github);
+}
+
+.theme-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-toggle::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+main {
+  padding-block: 1.7rem 4.5rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  color: var(--ink);
+  font: 600 1.55rem/1.4 "Georgia", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+}
+
+h2 {
+  margin-bottom: 0.55rem;
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.5;
+  scroll-margin-top: 1.5rem;
+}
+
+h3 {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+p {
+  color: light-dark(var(--muted), var(--ink));
+}
+
+section,
+.intro,
+.questions {
+  margin-top: 1.65rem;
+}
+
+section + section,
+.intro + section {
+  margin-top: 2.3rem;
+}
+
+.deployment section + section {
+  margin-top: 2.75rem;
+}
+
+section p + p {
+  margin-top: 0.55rem;
+}
+
+.recommendation {
+  margin-left: 0.38rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.command-list {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.command-row h3 {
+  margin-bottom: 0.2rem;
+}
+
+pre {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 0.875rem/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.preferred pre {
+  background: var(--tint);
+}
+
+pre + p,
+.code-block + p {
+  margin-top: 0.55rem;
+}
+
+code,
+.local-address {
+  font-family: var(--mono);
+}
+
+p code,
+.local-address {
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  font-size: 0.87rem;
+}
+
+.code-block {
+  position: relative;
+}
+
+.code-block pre {
+  padding-right: 4.4rem;
+}
+
+.copy-button {
+  position: absolute;
+  top: 0.32rem;
+  right: 0.35rem;
+  min-width: 2.5rem;
+  min-height: 1.88rem;
+  padding: 0.2rem 0.38rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.73rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: var(--hover);
+}
+
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .code-block:not(:hover):not(:focus-within) .copy-button {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.questions {
+  display: grid;
+  gap: 0.42rem;
+}
+
+details {
+  border-radius: 0.55rem;
+}
+
+details[open] {
+  background: var(--surface);
+}
+
+summary {
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  font-weight: 550;
+}
+
+summary:hover,
+summary::marker {
+  color: var(--accent);
+}
+
+details p {
+  padding: 0 0.65rem 0.65rem;
+}
+
+@media (max-width: 41rem) {
+  .header-inner {
+    padding-block: 1.15rem;
+  }
+
+  main {
+    padding-top: 1.2rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .header-inner,
+  main {
+    width: calc(100% - 1.75rem);
+  }
+
+  .header-inner nav {
+    gap: 0;
+  }
+
+  .header-inner nav a,
+  .theme-toggle {
+    padding-inline: 0.35rem;
+  }
+}

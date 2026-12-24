@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="rce-labs 是面向初学者的开源远程代码执行（RCE）学习靶场。了解本地实验的学习内容、适用人群、源码仓库和 MIT 许可证。">
+  <title>关于 rce-labs · 远程代码执行学习靶场</title>
+  <script src="./site.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="wordmark">rce-labs</span>
+      <nav aria-label="主导航">
+        <a href="./index.html">部署</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./about.html" aria-current="page">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换主题" hidden></button>
+        <a class="github-link" href="https://github.com/Apursuit/rce-labs" aria-label="GitHub 仓库" title="GitHub 仓库">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor">
+            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38c0-.27.01-1.13.01-2.2c0-.75-.25-1.23-.54-1.48c1.78-.2 3.65-.88 3.65-3.95c0-.88-.31-1.59-.82-2.15c.08-.2.36-1.02-.08-2.12c0 0-.67-.22-2.2.82c-.64-.18-1.32-.27-2-.27c-.68 0-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82c-.44 1.1-.16 1.92-.08 2.12c-.51.56-.82 1.28-.82 2.15c0 3.06 1.86 3.75 3.64 3.95c-.23.2-.44.55-.51 1.07c-.46.21-1.61.55-2.33-.66c-.15-.24-.6-.83-1.23-.82c-.67.01-.27.38.01.53c.34.19.73.9.82 1.13c.16.45.68 1.31 2.69.94c0 .67.01 1.3.01 1.49c0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main itemscope itemtype="https://schema.org/SoftwareSourceCode">
+    <h1>关于 <span itemprop="name">rce-labs</span></h1>
+    <p class="intro" itemprop="description">rce-labs 是一个可以在本地运行的开源安全学习靶场，主题是远程代码执行（Remote Code Execution，简称 RCE）。学习者可以在自己的实验环境中按关卡练习。</p>
+
+    <section aria-labelledby="audience">
+      <h2 id="audience">适合谁学习？</h2>
+      <p>关卡面向刚接触 RCE 的学习者，从 Linux 命令审计延伸到 Shell 对输入的解析。可以用它自学，也可以在网络安全课程中用作经授权的实验环境。</p>
+    </section>
+
+    <section class="step" aria-labelledby="project">
+      <h2 id="project">源码、许可与反馈</h2>
+      <link itemprop="codeRepository" href="https://github.com/Apursuit/rce-labs">
+      <link itemprop="license" href="https://github.com/Apursuit/rce-labs/blob/master/LICENSE">
+      <p>源码托管在 GitHub 的 Apursuit/rce-labs 仓库，采用 MIT 许可证。遇到问题或有改进建议，可以<a href="https://github.com/Apursuit/rce-labs/issues">提交 Issue</a>。</p>
+    </section>
+  </main>
+</body>
+</html>

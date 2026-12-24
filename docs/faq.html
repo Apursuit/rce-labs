@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在本地运行 rce-labs 时，如何选择 Docker 镜像、Compose 或离线虚拟机，以及如何处理端口占用、镜像拉取失败和容器重启。">
+  <title>rce-labs 部署常见问题 · Docker 与离线虚拟机</title>
+  <script src="./site.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="wordmark">rce-labs</span>
+      <nav aria-label="主导航">
+        <a href="./index.html">部署</a>
+        <a href="./faq.html" aria-current="page">FAQ</a>
+        <a href="./about.html">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换主题" hidden></button>
+        <a class="github-link" href="https://github.com/Apursuit/rce-labs" aria-label="GitHub 仓库" title="GitHub 仓库">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor">
+            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38c0-.27.01-1.13.01-2.2c0-.75-.25-1.23-.54-1.48c1.78-.2 3.65-.88 3.65-3.95c0-.88-.31-1.59-.82-2.15c.08-.2.36-1.02-.08-2.12c0 0-.67-.22-2.2.82c-.64-.18-1.32-.27-2-.27c-.68 0-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82c-.44 1.1-.16 1.92-.08 2.12c-.51.56-.82 1.28-.82 2.15c0 3.06 1.86 3.75 3.64 3.95c-.23.2-.44.55-.51 1.07c-.46.21-1.61.55-2.33-.66c-.15-.24-.6-.83-1.23-.82c-.67.01-.27.38.01.53c.34.19.73.9.82 1.13c.16.45.68 1.31 2.69.94c0 .67.01 1.3.01 1.49c0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main itemscope itemtype="https://schema.org/FAQPage">
+    <h1>rce-labs 部署常见问题</h1>
+    <div class="questions">
+      <details id="project-name" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary itemprop="name">GitHub 上有同名的 rce-labs，本站对应哪个仓库？</summary>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">本站介绍的是 <a href="https://github.com/Apursuit/rce-labs">Apursuit/rce-labs</a>，部署教程使用的镜像是 <code>the0n3/rce-labs</code>。另一个同名仓库 <a href="https://github.com/ProbiusOfficial/RCE-labs">ProbiusOfficial/RCE-labs</a> 属于 Hello CTF 的靶场系列。查找文档时，可以用完整仓库名区分两者。</p>
+        </div>
+      </details>
+      <details id="docker-or-compose" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary itemprop="name">第一次运行 rce-labs，选 Docker 镜像还是 Compose？</summary>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">初次体验推荐使用预构建镜像 <code>the0n3/rce-labs</code>。如果要修改项目源码再运行，可使用仓库中的 Docker Compose 配置从本地源码构建。两种方式的命令都在<a href="./index.html">部署教程</a>中。</p>
+        </div>
+      </details>
+      <details id="offline" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary itemprop="name">没有 Docker，可以离线运行 rce-labs 吗？</summary>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">可以。先从<a href="https://github.com/Apursuit/rce-labs/releases">项目发布页</a>下载 <code>rce-labs.ova</code>，再把文件导入本机的 VirtualBox 或 VMware。启动虚拟机后，在浏览器中打开虚拟机屏幕显示的 IP 地址。</p>
+        </div>
+      </details>
+      <details id="port" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary itemprop="name">本机的 8080 端口已被占用，应该改哪里？</summary>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">修改端口映射左侧的主机端口。例如，将 Docker 命令或 Compose 配置中的 <code>8080:80</code> 改为 <code>9080:80</code>。用新配置创建容器后，访问 <a href="http://localhost:9080">http://localhost:9080</a>。</p>
+        </div>
+      </details>
+      <details id="image" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary itemprop="name">Docker 拉不到 rce-labs 镜像怎么办？</summary>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">先确认 Docker 已启动，镜像名与<a href="https://hub.docker.com/r/the0n3/rce-labs">项目镜像页</a>中的 <code>the0n3/rce-labs</code> 一致。如果拉取一直超时，可查看部署教程中的<a href="./index.html#preparation">镜像加速配置</a>。</p>
+        </div>
+      </details>
+      <details id="restart" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary itemprop="name">下次练习时，需要重新部署吗？</summary>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">按单容器教程部署后，只要容器仍在，就可以继续使用。用 <code>docker stop rce-labs</code> 停止容器，下次用 <code>docker start rce-labs</code> 再次启动。</p>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
