@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在本地运行 rce-labs 时，如何选择 Docker 镜像、Compose 或离线虚拟机，以及如何处理端口占用、镜像拉取失败和容器重启。">
-  <title>rce-labs 部署常见问题 · Docker 与离线虚拟机</title>
+  <title>rce-labs 部署常见问题</title>
   <script src="./site.js"></script>
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -29,12 +29,18 @@
   <main itemscope itemtype="https://schema.org/FAQPage">
     <h1>rce-labs 部署常见问题</h1>
     <div class="questions">
-      <details id="project-name" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-        <summary itemprop="name">GitHub 上有同名的 rce-labs，本站对应哪个仓库？</summary>
-        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">本站介绍的是 <a href="https://github.com/Apursuit/rce-labs">Apursuit/rce-labs</a>，部署教程使用的镜像是 <code>the0n3/rce-labs</code>。另一个同名仓库 <a href="https://github.com/ProbiusOfficial/RCE-labs">ProbiusOfficial/RCE-labs</a> 属于 Hello CTF 的靶场系列。查找文档时，可以用完整仓库名区分两者。</p>
-        </div>
-      </details>
+        <details id="what" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+          <summary itemprop="whatrce">什么是RCE？</summary>
+          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+            <p itemprop="text">任意代码执行（英语：Arbitrary code execution，简称ACE）是指攻击者能够让目标电脑或目标进程中执行任意命令或代码[1]。如果系统有地方可以被黑客利用以执行任意代码，则此处被称为任意代码执行漏洞。特别设计利用此一漏洞的程序，称为任意代码执行漏洞利用。可以通过网络（尤其是通过互联网等广域网）让目标电脑（远程电脑）执行任意代码的能力称为远程代码执行（RCE）。--维基百科<a href="https://zh.wikipedia.org/wiki/%E4%BB%BB%E6%84%8F%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C">https://zh.wikipedia.org/wiki/任意代码执行</a></p>
+          </div>
+        </details>
+        <details id="what" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+          <summary itemprop="name">rce-labs是什么靶场？</summary>
+          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+            <p itemprop="text">rce-labs是一个面向网络安全初学者的RCE远程命令执行靶场，包括基础命令、shell 特性、常见姿势、常见waf绕过等常见技巧，面向 RCE 漏洞利用入门的学习平台，由浅入深的实战关卡，docker拉取次数超13k。</p>
+          </div>
+        </details>
       <details id="docker-or-compose" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
         <summary itemprop="name">第一次运行 rce-labs，选 Docker 镜像还是 Compose？</summary>
         <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
@@ -42,9 +48,9 @@
         </div>
       </details>
       <details id="offline" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-        <summary itemprop="name">没有 Docker，可以离线运行 rce-labs 吗？</summary>
+        <summary itemprop="name">没有 Docker 或不会用 Docker，可以离线运行 rce-labs 吗？</summary>
         <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">可以。先从<a href="https://github.com/Apursuit/rce-labs/releases">项目发布页</a>下载 <code>rce-labs.ova</code>，再把文件导入本机的 VirtualBox 或 VMware。启动虚拟机后，在浏览器中打开虚拟机屏幕显示的 IP 地址。</p>
+          <p itemprop="text">可以。靶场也提供了离线虚拟机方案，从<a href="https://github.com/Apursuit/rce-labs/releases">项目发布页</a>下载 <code>rce-labs.ova</code>，再把文件导入 VirtualBox 或 VMware，启动虚拟机后，在浏览器中打开虚拟机屏幕显示的 IP 地址，即开即用。</p>
         </div>
       </details>
       <details id="port" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
@@ -63,6 +69,12 @@
         <summary itemprop="name">下次练习时，需要重新部署吗？</summary>
         <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
           <p itemprop="text">按单容器教程部署后，只要容器仍在，就可以继续使用。用 <code>docker stop rce-labs</code> 停止容器，下次用 <code>docker start rce-labs</code> 再次启动。</p>
+        </div>
+      </details>
+      <details id="project-name" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary itemprop="name">GitHub 上有同名的 rce-labs，本站对应哪个仓库？</summary>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">本站介绍的是 <a href="https://github.com/Apursuit/rce-labs">Apursuit/rce-labs</a>，部署教程使用的镜像是 <code>the0n3/rce-labs</code>。另一个同名仓库 <a href="https://github.com/ProbiusOfficial/RCE-labs">ProbiusOfficial/RCE-labs</a> 属于 Hello CTF 的靶场系列。查找文档时，可以用完整仓库名区分两者。</p>
         </div>
       </details>
     </div>
