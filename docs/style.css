@@ -51,7 +51,8 @@ a:hover {
 }
 
 .header-inner,
-main {
+main,
+.site-footer {
   width: min(45rem, 100% - 2.5rem);
   margin-inline: auto;
 }
@@ -133,7 +134,13 @@ main {
 }
 
 main {
-  padding-block: 1.7rem 4.5rem;
+  padding-block: 1.7rem 2.25rem;
+}
+
+.site-footer {
+  padding-block: 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 h1,
@@ -330,7 +337,8 @@ details p {
 
 @media (max-width: 23rem) {
   .header-inner,
-  main {
+  main,
+  .site-footer {
     width: calc(100% - 1.75rem);
   }
 
