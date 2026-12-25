@@ -6,6 +6,7 @@
   --ink: light-dark(#292630, #b5bec8);
   --muted: light-dark(#625d68, #9198a1);
   --accent: light-dark(#59477e, #4493f8);
+  --positive: light-dark(#166534, #3fb950);
   --link-rule: light-dark(#a799bf, #4493f8);
   --tint: light-dark(#efebf6, #13233a);
   --surface: light-dark(#f2f0ed, #151b23);
@@ -186,7 +187,7 @@ section p + p {
 
 .recommendation {
   margin-left: 0.38rem;
-  color: var(--accent);
+  color: var(--positive);
   font-size: 0.78rem;
   font-weight: 500;
 }
