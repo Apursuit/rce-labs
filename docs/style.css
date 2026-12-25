@@ -1,5 +1,7 @@
 :root {
   color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --paper: light-dark(#fdfcf9, #0d1117);
   --ink: light-dark(#292630, #b5bec8);
   --muted: light-dark(#625d68, #9198a1);
@@ -35,6 +37,7 @@ a {
   color: var(--accent);
   text-decoration-color: var(--link-rule);
   text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
 }
 
 a:hover {
@@ -81,7 +84,12 @@ main {
 
 .header-inner nav a,
 .theme-toggle {
-  padding: 0.25rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.55rem;
   border-radius: 0.5rem;
   color: var(--muted);
 }
@@ -96,8 +104,9 @@ main {
 .header-inner nav .github-link {
   display: grid;
   place-items: center;
-  min-width: 2rem;
-  min-height: 2rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem;
   color: var(--github);
 }
 
@@ -107,8 +116,6 @@ main {
 }
 
 .theme-toggle {
-  min-width: 2rem;
-  min-height: 2rem;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -234,16 +241,16 @@ p code,
 }
 
 .code-block pre {
-  padding-right: 4.4rem;
+  padding-right: 4.6rem;
 }
 
 .copy-button {
   position: absolute;
-  top: 0.32rem;
-  right: 0.35rem;
-  min-width: 2.5rem;
-  min-height: 1.88rem;
-  padding: 0.2rem 0.38rem;
+  top: 0.2rem;
+  right: 0.2rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.45rem;
   border: 0;
   border-radius: 0.4rem;
   background: transparent;
@@ -279,7 +286,7 @@ details[open] {
 }
 
 summary {
-  padding: 0.45rem 0.65rem;
+  padding: 0.65rem 0.7rem;
   cursor: pointer;
   font-weight: 550;
 }
@@ -294,12 +301,29 @@ details p {
 }
 
 @media (max-width: 41rem) {
+  body {
+    font-size: 1rem;
+  }
+
   .header-inner {
-    padding-block: 1.15rem;
+    padding-block: 1rem;
   }
 
   main {
     padding-top: 1.2rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  .header-inner nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.125rem;
   }
 }
 
